@@ -1,0 +1,65 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Movie Analytics System</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            text-align: center;
+            background: #f4f6f9;
+            margin: 0;
+        }
+
+        header {
+            background: #111;
+            color: white;
+            padding: 20px;
+        }
+
+        .container {
+            margin-top: 50px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 10px 20px;
+            margin: 10px;
+            background: #007bff;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+        }
+
+        .btn:hover {
+            background: #0056b3;
+        }
+
+        .logo {
+            width: 120px;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <img src="{% static 'images/nopixelzone-movie-7328179_1920.png' %}" class="logo">
+    <h1>🎬 Movie Analytics System</h1>
+</header>
+
+<div class="container">
+
+    <h2>Welcome to Movie Analytics System</h2>
+    <p>Book movies and view analytics dashboard</p>
+
+    <a href="/admin/" class="btn">Admin Panel</a>
+    <a href="/analytics/dashboard/" class="btn">View Dashboard</a>
+
+</div>
+
+</body>
+</html>

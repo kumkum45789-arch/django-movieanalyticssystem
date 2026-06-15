@@ -1,0 +1,115 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin Dashboard</title>
+
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+
+    <style>
+        body {
+            font-family: Arial;
+            background: #f4f6f9;
+            margin: 0;
+        }
+
+        header {
+            background: #111;
+            color: white;
+            padding: 15px;
+            text-align: center;
+        }
+
+        .container {
+            padding: 20px;
+        }
+
+        .card {
+            background: white;
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 10px;
+            box-shadow: 0 0 10px #ddd;
+        }
+
+        ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        li {
+            padding: 5px 0;
+        }
+
+        .logo {
+            width: 100px;
+        }
+    </style>
+
+</head>
+
+<body>
+
+<header>
+    <img src="{% static 'images/nopixelzone-movie-7328179_1920.png' %}" class="logo">
+    <h2>🎬 Movie Analytics Dashboard</h2>
+</header>
+
+<div class="container">
+
+    <!-- 💰 Revenue -->
+    <div class="card">
+        <h3>💰 Total Revenue: ₹ {{ total_revenue }}</h3>
+    </div>
+
+    <!-- 📅 Weekly Revenue -->
+    <div class="card">
+        <h3>📅 Weekly Revenue: ₹ {{ weekly_revenue }}</h3>
+    </div>
+
+    <!-- ❌ Cancellation -->
+    <div class="card">
+        <h3>❌ Cancellation Rate: {{ cancellation_rate }}%</h3>
+    </div>
+
+    <!-- 🎬 Popular Movies -->
+    <div class="card">
+        <h3>🎬 Popular Movies</h3>
+        <ul>
+            {% for m in popular_movies %}
+                <li>🎥 {{ m.movie__title }} - {{ m.count }} bookings</li>
+            {% empty %}
+                <li>No data</li>
+            {% endfor %}
+        </ul>
+    </div>
+
+    <!-- 🏟️ Theaters -->
+    <div class="card">
+        <h3>🏟️ Busiest Theaters</h3>
+        <ul>
+            {% for t in busiest_theaters %}
+                <li>🎭 {{ t.theater__name }} - {{ t.count }} bookings</li>
+            {% empty %}
+                <li>No data</li>
+            {% endfor %}
+        </ul>
+    </div>
+
+    <!-- ⏰ Peak Hours -->
+    <div class="card">
+        <h3>⏰ Peak Booking Hours</h3>
+        <ul>
+            {% for p in peak_hours %}
+                <li>🕒 {{ p.hour }} - {{ p.count }} bookings</li>
+            {% empty %}
+                <li>No data</li>
+            {% endfor %}
+        </ul>
+    </div>
+
+</div>
+
+</body>
+</html>
